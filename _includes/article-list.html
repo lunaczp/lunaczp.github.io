@@ -1,0 +1,6 @@
+<ul class="article-list">
+  {% for note in include.articles %}
+    <li><a href="{{ note.url | relative_url }}">{{ note.title | escape }}</a>
+      {% if note.note_date %}<time datetime="{{ note.note_date }}">{{ note.note_date }}</time>{% endif %}</li>
+  {% endfor %}
+</ul>

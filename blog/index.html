@@ -1,0 +1,9 @@
+---
+layout: default
+title: 文章
+---
+<h1>文章</h1>
+{% assign dated = site.articles | where_exp: 'note', 'note.note_date' | sort: 'note_date' | reverse %}
+{% assign undated = site.articles | where_exp: 'note', 'note.note_date == nil' | sort: 'title' %}
+{% include article-list.html articles=dated %}
+{% if undated.size > 0 %}<h2>日期未记录</h2>{% include article-list.html articles=undated %}{% endif %}

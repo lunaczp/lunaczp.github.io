@@ -1,0 +1,26 @@
+---
+title: Mac命令行修改密码
+note_date:
+category: engineering
+section: 工程与技术
+tags:
+- Mac 操作
+source_url: https://lunaczp.notion.site/1ea04bfafb6a4d9f90aecf8c214b81ba
+permalink: "/blog/1ea04bfafb6a4d9f90aecf8c214b81ba/"
+render_with_liquid: false
+---
+
+旧版mac，管理员账号命令行可以直接修改任意用户密码，不需要旧密码，新版不行，需要旧密码。
+
+```java
+# 第一步
+sudo passwd userX
+(old)
+(new)
+(retry new)
+# 第二步，更新钥匙串
+sudo set-keychain-password [-o oldPassword] [-p newPassword] [keychain]
+sudo security set-keychain-password /Users/zhangpeng1/Library/Keychains/login.keychain -o x -p y
+```
+
+<p />

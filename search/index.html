@@ -1,0 +1,16 @@
+---
+layout: default
+title: 搜索
+---
+<h1>搜索</h1>
+<link rel="stylesheet" href="{{ '/pagefind/pagefind-ui.css' | relative_url }}">
+<div id="search"></div>
+<noscript>全文搜索需要启用 JavaScript。</noscript>
+<script src="{{ '/pagefind/pagefind-ui.js' | relative_url }}"></script>
+<script>
+  if (typeof PagefindUI === 'function') {
+    new PagefindUI({ element: '#search', bundlePath: {{ '/pagefind/' | relative_url | jsonify }}, showImages: false });
+  } else {
+    document.querySelector('#search').textContent = '搜索索引暂时无法加载。';
+  }
+</script>

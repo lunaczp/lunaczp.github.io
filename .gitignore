@@ -1,2 +1,5 @@
-.idea/
-.venv/
+_site/
+.jekyll-cache/
+.jekyll-metadata
+.bundle/
+node_modules/

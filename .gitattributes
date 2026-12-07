@@ -1,0 +1,2 @@
+_articles/*.md whitespace=-blank-at-eol,-space-before-tab
+*.pdf binary

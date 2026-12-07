@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="{{ site.lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if page.title %}{{ page.title | escape }} · {% endif %}{{ site.title | escape }}</title>
+  <link rel="canonical" href="{{ page.url | absolute_url }}">
+  <link rel="stylesheet" href="{{ '/assets/site.css' | relative_url }}">
+  <link rel="alternate" type="application/atom+xml" href="{{ '/feed.xml' | relative_url }}" title="{{ site.title | escape }}">
+</head>
+<body>
+  <header class="site-header"><nav aria-label="网站导航">
+    <a class="brand" href="{{ '/' | relative_url }}">张鹏</a>
+    <a href="{{ '/blog/' | relative_url }}">文章</a>
+    <a href="{{ '/tags/' | relative_url }}">标签</a>
+    <a href="{{ '/search/' | relative_url }}">搜索</a>
+  </nav></header>
+  <main>{{ content }}</main>
+  <footer class="site-footer"><a href="{{ '/feed.xml' | relative_url }}">RSS</a><a href="https://github.com/lunaczp">GitHub</a></footer>
+</body>
+</html>

@@ -1,0 +1,18 @@
+---
+layout: null
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>{{ site.title | xml_escape }}</title>
+  <id>{{ '/' | absolute_url }}</id>
+  <link href="{{ '/feed.xml' | absolute_url }}" rel="self"/>
+  <link href="{{ '/' | absolute_url }}"/>
+  <updated>{{ site.time | date_to_xmlschema }}</updated>
+  <author><name>张鹏</name></author>
+  {% assign dated = site.articles | where_exp: 'note', 'note.note_date' | sort: 'note_date' | reverse %}
+  {% for note in dated limit: 30 %}
+    <entry><title>{{ note.title | xml_escape }}</title><id>{{ note.url | absolute_url }}</id>
+      <link href="{{ note.url | absolute_url }}"/><updated>{{ note.note_date | date_to_xmlschema }}</updated>
+      <summary>{{ note.content | strip_html | strip_newlines | truncate: 220 | xml_escape }}</summary></entry>
+  {% endfor %}
+</feed>

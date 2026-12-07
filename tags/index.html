@@ -1,0 +1,12 @@
+---
+layout: default
+title: 标签
+---
+<h1>标签</h1>
+{% assign tags = site.articles | map: 'tags' | join: '||' | split: '||' | uniq | sort_natural %}
+<div class="tags">{% for tag in tags %}<a href="#{{ tag | uri_escape }}">{{ tag | escape }}</a>{% endfor %}</div>
+{% for tag in tags %}
+  <h2 id="{{ tag | escape }}">{{ tag | escape }}</h2>
+  {% assign tagged = site.articles | where_exp: 'note', 'note.tags contains tag' %}
+  {% include article-list.html articles=tagged %}
+{% endfor %}

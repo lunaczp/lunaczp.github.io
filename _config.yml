@@ -1,0 +1,27 @@
+title: 张鹏的技术博客
+description: 工程实践、技术笔记与随笔
+url: https://lunaczp.github.io
+lang: zh-CN
+markdown: kramdown
+highlighter: rouge
+collections:
+  articles:
+    output: true
+    permalink: /blog/:name/
+defaults:
+  - scope:
+      path: ""
+      type: articles
+    values:
+      layout: article
+      render_with_liquid: false
+exclude:
+  - AGENTS.md
+  - CLAUDE.md
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - package.json
+  - package-lock.json
+  - node_modules
+  - scripts

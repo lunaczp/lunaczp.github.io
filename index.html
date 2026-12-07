@@ -1,0 +1,9 @@
+---
+layout: default
+---
+<header class="intro"><h1>张鹏的技术博客</h1><p>工程实践、技术笔记与随笔。</p></header>
+{% assign dated = site.articles | where_exp: 'note', 'note.note_date' | sort: 'note_date' | reverse %}
+<h2>文章选读</h2>
+{% assign selected = dated | slice: 0, 12 %}
+{% include article-list.html articles=selected %}
+<p><a href="{{ '/blog/' | relative_url }}">浏览全部 {{ site.articles.size }} 篇文章</a></p>

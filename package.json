@@ -1,0 +1,6 @@
+{
+  "name": "lunaczp-github-io",
+  "private": true,
+  "scripts": { "index": "pagefind --site _site" },
+  "devDependencies": { "pagefind": "1.6.0" }
+}

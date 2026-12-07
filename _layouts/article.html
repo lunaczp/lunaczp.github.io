@@ -1,0 +1,25 @@
+---
+layout: default
+---
+<article data-pagefind-body>
+  <header class="article-header">
+    <p class="metadata"><span data-pagefind-filter="分类">{{ page.section | escape }}</span>{% if page.note_date %} · <time datetime="{{ page.note_date }}">{{ page.note_date }}</time>{% endif %}</p>
+    <h1>{{ page.title | escape }}</h1>
+    <div class="tags" aria-label="文章标签">
+      {% for tag in page.tags %}<a href="{{ '/tags/' | relative_url }}#{{ tag | uri_escape }}" data-pagefind-filter="标签">{{ tag | escape }}</a>{% endfor %}
+    </div>
+  </header>
+  <div class="prose">{{ content }}</div>
+</article>
+{% if page.source_url %}<p class="metadata"><a href="{{ page.source_url | escape }}">Notion 原文</a></p>{% endif %}
+{% if site.giscus.repository_id and site.giscus.category_id %}
+<section aria-label="点赞与评论">
+  <h2>点赞与评论</h2>
+  <script src="https://giscus.app/client.js"
+    data-repo="lunaczp/lunaczp.github.io" data-repo-id="{{ site.giscus.repository_id }}"
+    data-category="{{ site.giscus.category | escape }}" data-category-id="{{ site.giscus.category_id }}"
+    data-mapping="pathname" data-strict="1" data-reactions-enabled="1" data-emit-metadata="0"
+    data-input-position="bottom" data-theme="preferred_color_scheme" data-lang="zh-CN"
+    data-loading="lazy" crossorigin="anonymous" async></script>
+</section>
+{% endif %}
