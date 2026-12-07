@@ -6,7 +6,7 @@ category: engineering
 section: 工程与技术
 tags:
 - AI
-- AI Intro
+- AI 入门
 source_url: https://lunaczp.notion.site/7d1dcbe5ef1c45ff8e8052ae3bbb4e7a
 permalink: "/blog/7d1dcbe5ef1c45ff8e8052ae3bbb4e7a/"
 render_with_liquid: false

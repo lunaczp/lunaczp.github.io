@@ -5,7 +5,7 @@ note_date_source: notion_created_at
 category: engineering
 section: 工程与技术
 tags:
-- FE
+- 前端
 source_url: https://lunaczp.notion.site/6a60a8c94fdf46a3be581d6dcf1baaf7
 permalink: "/blog/6a60a8c94fdf46a3be581d6dcf1baaf7/"
 render_with_liquid: false

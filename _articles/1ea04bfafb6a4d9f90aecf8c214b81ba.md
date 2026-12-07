@@ -5,7 +5,7 @@ note_date_source: notion_created_at
 category: engineering
 section: 工程与技术
 tags:
-- Mac 操作
+- macOS
 source_url: https://lunaczp.notion.site/1ea04bfafb6a4d9f90aecf8c214b81ba
 permalink: "/blog/1ea04bfafb6a4d9f90aecf8c214b81ba/"
 render_with_liquid: false

@@ -6,7 +6,6 @@ category: engineering
 section: 工程与技术
 tags:
 - Java
-- Java 日常使用记录
 source_url: https://lunaczp.notion.site/10eadc4a528b80bb837cebcdd2f1abc6
 permalink: "/blog/10eadc4a528b80bb837cebcdd2f1abc6/"
 render_with_liquid: false
