@@ -10,7 +10,7 @@ permalink: "/blog/2efadc4a528b806b99fdfcc11eb49ddf/"
 render_with_liquid: false
 ---
 
-[在 Notion 原文查看IMG_8431.heic](</blog/2efadc4a528b806b99fdfcc11eb49ddf/>) · 附件未导入
+![原文照片](</media/2efadc4a528b806b99fdfcc11eb49ddf/d1bbbda043-IMG_8431.jpg>)
 
 
 <p />
