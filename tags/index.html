@@ -5,22 +5,14 @@ title: 标签
 <h1>标签</h1>
 {% assign tags = site.articles | map: 'tags' | join: '||' | split: '||' | uniq | sort_natural %}
 {% assign articles = site.articles | sort: 'note_date' | reverse %}
-{% assign untagged = articles | where_exp: 'note', 'note.tags == empty or note.tags == nil' %}
 <ul class="tag-cloud" aria-label="标签目录">
   {% for tag in tags %}
     {% assign tagged = articles | where_exp: 'note', 'note.tags contains tag' %}
     <li><a href="#{{ tag | uri_escape }}" style="--tag-count: {{ tagged.size }}" aria-label="{{ tag | escape }}，{{ tagged.size }} 篇">{{ tag | escape }} <small>{{ tagged.size }}</small></a></li>
   {% endfor %}
-  {% if untagged.size > 0 %}
-    <li><a href="#untagged" aria-label="无标签，{{ untagged.size }} 篇">无标签 <small>{{ untagged.size }}</small></a></li>
-  {% endif %}
 </ul>
 {% for tag in tags %}
   <h2 id="{{ tag | escape }}">{{ tag | escape }}</h2>
   {% assign tagged = articles | where_exp: 'note', 'note.tags contains tag' %}
   {% include article-list.html articles=tagged %}
 {% endfor %}
-{% if untagged.size > 0 %}
-  <h2 id="untagged">无标签</h2>
-  {% include article-list.html articles=untagged %}
-{% endif %}
