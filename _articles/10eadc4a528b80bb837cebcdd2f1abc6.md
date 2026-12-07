@@ -1,6 +1,7 @@
 ---
 title: 特殊的key命名：iId无法被绑定，Jackson和lombok的命名差异
-note_date:
+note_date: '2024-09-27'
+note_date_source: notion_created_at
 category: engineering
 section: 工程与技术
 tags:

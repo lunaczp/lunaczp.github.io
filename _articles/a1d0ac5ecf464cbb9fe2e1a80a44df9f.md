@@ -1,6 +1,7 @@
 ---
 title: CNN vs RNN vs Transformer（by GPT）
-note_date:
+note_date: '2024-06-09'
+note_date_source: notion_created_at
 category: engineering
 section: 工程与技术
 tags:

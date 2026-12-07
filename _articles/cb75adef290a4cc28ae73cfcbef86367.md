@@ -1,6 +1,7 @@
 ---
 title: Spring Core
-note_date:
+note_date: '2021-11-29'
+note_date_source: notion_created_at
 category: engineering
 section: 工程与技术
 tags:

@@ -3,7 +3,11 @@ layout: default
 ---
 <article data-pagefind-body>
   <header class="article-header">
-    <p class="metadata"><span data-pagefind-filter="分类">{{ page.section | escape }}</span>{% if page.note_date %} · <time datetime="{{ page.note_date }}">{{ page.note_date }}</time>{% endif %}</p>
+    <p class="metadata">
+      <span data-pagefind-filter="分类">{{ page.section | escape }}</span>{% if page.note_date %} ·
+      {% if page.note_date_source == 'notion_created_at' %}Notion 创建于 {% endif %}<time datetime="{{ page.note_date }}">{{ page.note_date }}</time>
+      {% endif %}
+    </p>
     <h1>{{ page.title | escape }}</h1>
     <div class="tags" aria-label="文章标签">
       {% for tag in page.tags %}<a href="{{ '/tags/' | relative_url }}#{{ tag | uri_escape }}" data-pagefind-filter="标签">{{ tag | escape }}</a>{% endfor %}
