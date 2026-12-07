@@ -17,6 +17,12 @@ h2 { margin-top: 2rem; }
 .article-list li { display: flex; justify-content: space-between; gap: 1rem; padding: .7rem 0; border-bottom: 1px solid var(--line); }
 .article-list time { white-space: nowrap; font-size: .9rem; }
 .tags { display: flex; flex-wrap: wrap; gap: .45rem .8rem; font-size: .92rem; }
+.tag-cloud { display: flex; flex-wrap: wrap; align-items: baseline; gap: .45rem 1.15rem; list-style: none; margin: 1.4rem 0 2.2rem; padding: 0 0 1.4rem; border-bottom: 1px solid var(--line); }
+.tag-cloud a { font-size: clamp(1rem, calc(.94rem + var(--tag-count, 1) * .02rem), 1.8rem); }
+.tag-cloud small { color: var(--muted); font-size: .78rem; }
+.reading-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; }
+.reading-heading button { padding: .36rem .75rem; background: transparent; color: var(--accent); border: 1px solid var(--line); border-radius: .35rem; font: inherit; cursor: pointer; }
+.reading-heading button:hover { border-color: var(--accent); }
 .prose img, .prose video { max-width: 100%; height: auto; }
 .prose pre { padding: 1.1rem; overflow-x: auto; border: 1px solid var(--line); background: #eceee8; }
 .prose code { font-size: .87em; }

@@ -2,8 +2,15 @@
 layout: default
 ---
 <header class="intro"><h1>张鹏的技术博客</h1><p>工程实践、技术笔记与随笔。</p></header>
-{% assign dated = site.articles | where_exp: 'note', 'note.note_date' | sort: 'note_date' | reverse %}
-<h2>文章选读</h2>
-{% assign selected = dated | slice: 0, 12 %}
-{% include article-list.html articles=selected %}
-<p><a href="{{ '/blog/' | relative_url }}">浏览全部 {{ site.articles.size }} 篇文章</a></p>
+<section data-reading-index="{{ '/assets/reading-index.json' | relative_url }}" aria-labelledby="reading-heading">
+  <div class="reading-heading">
+    <h2 id="reading-heading">随机阅读</h2>
+    <button type="button" hidden>换一组</button>
+  </div>
+  <div aria-live="polite">
+    {% assign selected = site.articles | sort: 'note_date' | reverse | slice: 0, 6 %}
+    {% include article-list.html articles=selected %}
+  </div>
+</section>
+<p><a href="{{ '/tags/' | relative_url }}">按标签浏览全部 {{ site.articles.size }} 篇文章</a></p>
+<script src="{{ '/assets/random-reading.js' | relative_url }}" defer></script>
