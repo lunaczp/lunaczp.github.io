@@ -4,6 +4,10 @@ url: https://lunaczp.github.io
 lang: zh-CN
 markdown: kramdown
 highlighter: rouge
+giscus:
+  repository_id: "MDEwOlJlcG9zaXRvcnk5NzU4NTg0OA=="
+  category: Announcements
+  category_id: "DIC_kwDOBdEKuM4DM4Gq"
 collections:
   articles:
     output: true
