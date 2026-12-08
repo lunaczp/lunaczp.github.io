@@ -90,7 +90,7 @@ assert len(listed) == len(articles) and set(listed) == set(articles), 'Missing o
 assert sum(home.notes.values()) == len(articles) and home.tags
 assert home.directories == {('', '')} | {(topic, '') for topic, _ in home.notes} | set(home.notes)
 assert all(topic and subtopic for topic, subtopic in home.notes)
-assert ('script', '/assets/browse.js') in home.active_tags
+assert any(tag == 'script' and src and urlsplit(src).path == '/assets/browse.js' for tag, src in home.active_tags)
 assert ('script', '/pagefind/pagefind-component-ui.js') in home.active_tags
 assert ('link', '/pagefind/pagefind-component-ui.css') in home.links
 assert ('form', None) in home.active_tags and home.has_search_input
