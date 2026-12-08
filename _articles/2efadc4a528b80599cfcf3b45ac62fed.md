@@ -6,7 +6,11 @@ section: 思考与随笔
 tags:
 - 随笔
 source_url: https://lunaczp.notion.site/2efadc4a528b80599cfcf3b45ac62fed
-permalink: "/blog/2efadc4a528b80599cfcf3b45ac62fed/"
+topic: 思考与随笔
+subtopic: 个人随笔
+permalink: "/blog/2025-11-20-brain-switches-and-prompts/"
+redirect_from: "/blog/2efadc4a528b80599cfcf3b45ac62fed/"
+discussion_term: blog/2efadc4a528b80599cfcf3b45ac62fed/
 render_with_liquid: false
 ---
 

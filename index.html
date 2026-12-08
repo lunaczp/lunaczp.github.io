@@ -1,16 +1,66 @@
 ---
 layout: default
+browse: true
 ---
-<header class="intro"><h1>张鹏的技术博客</h1><p>工程实践、技术笔记与随笔。</p></header>
-<section data-reading-index="{{ '/assets/reading-index.json' | relative_url }}" aria-labelledby="reading-heading">
-  <div class="reading-heading">
-    <h2 id="reading-heading">随机阅读</h2>
-    <button type="button" hidden>换一组</button>
+<header class="intro">
+  <h1>{{ site.title | escape }}</h1>
+  <p>工程实践、技术笔记与随笔。</p>
+</header>
+
+{% assign articles = site.articles | sort: 'note_date' | reverse %}
+{% assign topics = articles | group_by: 'topic' | sort_natural: 'name' %}
+{% assign tags = articles | map: 'tags' | join: '||' | split: '||' | uniq | sort_natural %}
+
+<div class="browse" data-browser>
+  <div class="browse-sidebar">
+    <button class="directory-toggle plain-button" type="button" data-toggle-directory aria-controls="directory" aria-expanded="false" hidden>目录</button>
+    <nav class="directory" id="directory" aria-labelledby="directory-heading">
+      <h2 id="directory-heading">目录</h2>
+      <a data-directory data-topic="" data-subtopic="" aria-current="true" href="{{ '/' | relative_url }}">全部文章 <small>{{ articles.size }}</small></a>
+      {% for topic in topics %}
+        <details>
+          <summary>{{ topic.name | escape }} <small>{{ topic.size }}</small></summary>
+          {% assign topic_url = topic.name | url_encode %}
+          <a data-directory data-topic="{{ topic.name | escape }}" data-subtopic="" href="{{ '/' | relative_url }}?topic={{ topic_url }}">全部{{ topic.name | escape }}</a>
+          {% assign subtopics = topic.items | group_by: 'subtopic' | sort_natural: 'name' %}
+          {% for subtopic in subtopics %}
+            <a data-directory data-topic="{{ topic.name | escape }}" data-subtopic="{{ subtopic.name | escape }}" href="{{ '/' | relative_url }}?topic={{ topic_url }}&amp;subtopic={{ subtopic.name | url_encode }}">{{ subtopic.name | escape }} <small>{{ subtopic.size }}</small></a>
+          {% endfor %}
+        </details>
+      {% endfor %}
+    </nav>
   </div>
-  <div aria-live="polite">
-    {% assign selected = site.articles | sort: 'note_date' | reverse | slice: 0, 6 %}
-    {% include article-list.html articles=selected %}
+  <div class="browse-content">
+    <section aria-labelledby="tag-heading">
+      <div class="section-heading">
+        <h2 id="tag-heading">标签</h2>
+        <button type="button" class="plain-button" data-expand aria-controls="tag-cloud" aria-expanded="false" hidden></button>
+      </div>
+      <ul class="tag-cloud" id="tag-cloud">
+        {% for tag in tags %}
+          {% assign tagged = articles | where_exp: 'note', 'note.tags contains tag' %}
+          <li><a data-tag="{{ tag | escape }}" href="#{{ tag | uri_escape }}" style="--tag-count: {{ tagged.size }}" aria-label="{{ tag | escape }}，{{ tagged.size }} 篇">{{ tag | escape }} <small>{{ tagged.size }}</small></a></li>
+        {% endfor %}
+      </ul>
+    </section>
+    <section aria-labelledby="results-heading">
+      <div class="section-heading">
+        <h2 id="results-heading">文章</h2>
+        <a data-clear-tag hidden href="{{ '/' | relative_url }}">清除标签</a>
+      </div>
+      <p class="metadata" data-results role="status">{{ articles.size }} 篇文章</p>
+      <ul class="article-list">
+        {% for note in articles %}
+          <li data-note data-topic="{{ note.topic | escape }}" data-subtopic="{{ note.subtopic | escape }}" data-tags="{{ note.tags | jsonify | escape }}">
+            <div>
+              <a href="{{ note.url | relative_url }}">{{ note.title | escape }}</a>
+              <small>{{ note.topic | escape }} / {{ note.subtopic | escape }}</small>
+            </div>
+            <time datetime="{{ note.note_date }}">{{ note.note_date }}</time>
+          </li>
+        {% endfor %}
+      </ul>
+    </section>
   </div>
-</section>
-<p><a href="{{ '/tags/' | relative_url }}">按标签浏览全部 {{ site.articles.size }} 篇文章</a></p>
-<script src="{{ '/assets/random-reading.js' | relative_url }}" defer></script>
+</div>
+<script src="{{ '/assets/browse.js' | relative_url }}" defer></script>

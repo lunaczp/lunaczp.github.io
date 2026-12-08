@@ -8,7 +8,11 @@ tags:
 - Java
 - MyBatis
 source_url: https://lunaczp.notion.site/64cfc9ef2ad94bb6b6a79bdfd76ff6e7
-permalink: "/blog/64cfc9ef2ad94bb6b6a79bdfd76ff6e7/"
+topic: 编程语言
+subtopic: Java
+permalink: "/blog/2023-06-01-mybatis-virtual-file-system/"
+redirect_from: "/blog/64cfc9ef2ad94bb6b6a79bdfd76ff6e7/"
+discussion_term: blog/64cfc9ef2ad94bb6b6a79bdfd76ff6e7/
 render_with_liquid: false
 ---
 

@@ -9,7 +9,11 @@ tags:
 - 运行时与服务
 - CLI
 - HTTP
-permalink: "/blog/wiznote-2016-10-27-543badf5a0ce/"
+topic: PHP
+subtopic: 运行时与服务
+permalink: "/blog/2016-10-27-populate-php-server-in-cli/"
+redirect_from: "/blog/wiznote-2016-10-27-543badf5a0ce/"
+discussion_term: blog/wiznote-2016-10-27-543badf5a0ce/
 render_with_liquid: false
 ---
 

@@ -1,18 +1,4 @@
 ---
-layout: default
-title: 标签
+layout: redirect
+redirect_to: /
 ---
-<h1>标签</h1>
-{% assign tags = site.articles | map: 'tags' | join: '||' | split: '||' | uniq | sort_natural %}
-{% assign articles = site.articles | sort: 'note_date' | reverse %}
-<ul class="tag-cloud" aria-label="标签目录">
-  {% for tag in tags %}
-    {% assign tagged = articles | where_exp: 'note', 'note.tags contains tag' %}
-    <li><a href="#{{ tag | uri_escape }}" style="--tag-count: {{ tagged.size }}" aria-label="{{ tag | escape }}，{{ tagged.size }} 篇">{{ tag | escape }} <small>{{ tagged.size }}</small></a></li>
-  {% endfor %}
-</ul>
-{% for tag in tags %}
-  <h2 id="{{ tag | escape }}">{{ tag | escape }}</h2>
-  {% assign tagged = articles | where_exp: 'note', 'note.tags contains tag' %}
-  {% include article-list.html articles=tagged %}
-{% endfor %}

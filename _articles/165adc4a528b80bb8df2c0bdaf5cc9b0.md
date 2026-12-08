@@ -6,7 +6,11 @@ section: 思考与随笔
 tags:
 - 随笔
 source_url: https://lunaczp.notion.site/165adc4a528b80bb8df2c0bdaf5cc9b0
-permalink: "/blog/165adc4a528b80bb8df2c0bdaf5cc9b0/"
+topic: 思考与随笔
+subtopic: 个人随笔
+permalink: "/blog/2024-12-23-biomimicry-and-ai/"
+redirect_from: "/blog/165adc4a528b80bb8df2c0bdaf5cc9b0/"
+discussion_term: blog/165adc4a528b80bb8df2c0bdaf5cc9b0/
 render_with_liquid: false
 ---
 

@@ -9,7 +9,11 @@ tags:
 - MySQL
 - Binlog
 - 偏移量
-permalink: "/blog/wiznote-2017-11-29-bfeb0dac67d2/"
+topic: 数据库
+subtopic: MySQL
+permalink: "/blog/2017-11-29-mysql-binlog-reader-offsets/"
+redirect_from: "/blog/wiznote-2017-11-29-bfeb0dac67d2/"
+discussion_term: blog/wiznote-2017-11-29-bfeb0dac67d2/
 render_with_liquid: false
 ---
 

@@ -7,7 +7,11 @@ section: 工程与技术
 tags:
 - macOS
 source_url: https://lunaczp.notion.site/1ea04bfafb6a4d9f90aecf8c214b81ba
-permalink: "/blog/1ea04bfafb6a4d9f90aecf8c214b81ba/"
+topic: 系统与网络
+subtopic: 操作系统
+permalink: "/blog/2023-08-23-change-macos-password-in-terminal/"
+redirect_from: "/blog/1ea04bfafb6a4d9f90aecf8c214b81ba/"
+discussion_term: blog/1ea04bfafb6a4d9f90aecf8c214b81ba/
 render_with_liquid: false
 ---
 

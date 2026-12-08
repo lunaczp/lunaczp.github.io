@@ -7,7 +7,11 @@ section: 工程与技术
 tags:
 - Java
 source_url: https://lunaczp.notion.site/10eadc4a528b80bb837cebcdd2f1abc6
-permalink: "/blog/10eadc4a528b80bb837cebcdd2f1abc6/"
+topic: 编程语言
+subtopic: Java
+permalink: "/blog/2024-09-27-jackson-and-lombok-property-naming/"
+redirect_from: "/blog/10eadc4a528b80bb837cebcdd2f1abc6/"
+discussion_term: blog/10eadc4a528b80bb837cebcdd2f1abc6/
 render_with_liquid: false
 ---
 
@@ -108,7 +112,7 @@ LineRequest(iId=1, idxId=2)
 
 <i>这是bug还是特性？</i>
 
-翻jackson项目文档和github，找到了类似的issue：<link-preview url="/blog/10eadc4a528b80bb837cebcdd2f1abc6/" source="https://github.com/FasterXML/jackson-databind/issues/2859" />
+翻jackson项目文档和github，找到了类似的issue：<link-preview url="/blog/2024-09-27-jackson-and-lombok-property-naming/" source="https://github.com/FasterXML/jackson-databind/issues/2859" />
 
 作者的说明：
 
@@ -149,7 +153,7 @@ LineRequest(iId=1, idxId=2)
 
 # 资料
 
-- <link-preview url="/blog/10eadc4a528b80bb837cebcdd2f1abc6/" source="https://github.com/FasterXML/jackson-databind/issues/2859" />
-- <link-preview url="/blog/10eadc4a528b80bb837cebcdd2f1abc6/" source="https://github.com/FasterXML/jackson-databind/issues/3538" />
+- <link-preview url="/blog/2024-09-27-jackson-and-lombok-property-naming/" source="https://github.com/FasterXML/jackson-databind/issues/2859" />
+- <link-preview url="/blog/2024-09-27-jackson-and-lombok-property-naming/" source="https://github.com/FasterXML/jackson-databind/issues/3538" />
 
 <p />

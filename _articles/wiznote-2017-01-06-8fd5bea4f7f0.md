@@ -9,7 +9,11 @@ tags:
 - Shell
 - 字符转义
 - SSH
-permalink: "/blog/wiznote-2017-01-06-8fd5bea4f7f0/"
+topic: 编程语言
+subtopic: Shell
+permalink: "/blog/2017-01-06-shell-dollar-sign-escaping-and-quoting/"
+redirect_from: "/blog/wiznote-2017-01-06-8fd5bea4f7f0/"
+discussion_term: blog/wiznote-2017-01-06-8fd5bea4f7f0/
 render_with_liquid: false
 ---
 

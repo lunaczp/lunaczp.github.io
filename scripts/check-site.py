@@ -1,4 +1,6 @@
 import json
+import re
+from collections import Counter
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urljoin, urlsplit
@@ -11,15 +13,31 @@ class SitePage(HTMLParser):
         self.links = []
         self.has_indexable_body = False
         self.active_tags = []
+        self.canonical = None
         self.refresh = None
+        self.notes = Counter()
+        self.directories = set()
+        self.tags = set()
+        self.giscus = None
 
     def handle_starttag(self, tag, attributes):
         attributes = dict(attributes)
         self.has_indexable_body |= 'data-pagefind-body' in attributes
         if tag in {'script', 'iframe', 'object', 'form'}:
             self.active_tags.append((tag, attributes.get('src')))
+        if tag == 'script' and attributes.get('src') == 'https://giscus.app/client.js':
+            self.giscus = attributes
+        if tag == 'link' and attributes.get('rel') == 'canonical':
+            self.canonical = urlsplit(attributes['href']).path
         if tag == 'meta' and attributes.get('http-equiv') == 'refresh':
             self.refresh = attributes.get('content')
+        if 'data-note' in attributes:
+            self.notes[attributes['data-topic'], attributes['data-subtopic']] += 1
+            assert json.loads(attributes['data-tags'])
+        if 'data-directory' in attributes:
+            self.directories.add((attributes['data-topic'], attributes['data-subtopic']))
+        if 'data-tag' in attributes:
+            self.tags.add(attributes['data-tag'])
         for attribute in ('href', 'src'):
             if attribute in attributes and attributes[attribute]:
                 self.links.append((tag, attributes[attribute]))
@@ -31,29 +49,60 @@ def parse(file):
     return page
 
 
+def check_redirect(old, target):
+    page = parse(root / old.lstrip('/') / 'index.html')
+    assert page.canonical == target and page.refresh == f'0; url={target}', old
+    assert ('script', '/assets/redirect.js') in page.active_tags, old
+    assert not page.has_indexable_body, old
+
+
 root = Path('_site')
-for entry in ('index.html', 'blog/index.html', 'tags/index.html', 'search/index.html', 'feed.xml', 'pagefind/pagefind.js', 'pagefind/pagefind-ui.js'):
+for entry in ('index.html', 'search/index.html', 'feed.xml', 'pagefind/pagefind.js', 'pagefind/pagefind-ui.js'):
     assert (root / entry).is_file(), entry
-ElementTree.parse(root / 'feed.xml')
-source = {file.stem for file in Path('_articles').glob('*.md')}
-articles = {file.parent.name: file for file in root.glob('blog/*/index.html')}
-assert source and set(articles) == source, 'Mismatch between Markdown and generated articles'
-article_urls = {f'/blog/{slug}/' for slug in source}
-listed = {url for tag, url in parse(root / 'tags/index.html').links if tag == 'a' and url.startswith('/blog/')}
-assert listed == article_urls, 'Missing articles or invalid links on the tags page'
-assert parse(root / 'blog/index.html').refresh == '0; url=/tags/', 'The former article list must redirect to tags'
-reading_index = json.loads((root / 'assets/reading-index.json').read_text())
-assert len(reading_index) == len(article_urls) and {item['url'] for item in reading_index} == article_urls, 'Mismatch in the random reading index'
+feed = ElementTree.parse(root / 'feed.xml')
+articles = {}
+redirects = {}
+for file in Path('_articles').glob('*.md'):
+    metadata = file.read_text(encoding='utf-8').split('---\n', 2)[1]
+    permalink = re.search(r'^permalink: "?(/blog/\d{4}-\d{2}-\d{2}-[a-z0-9-]+/)"?$', metadata, re.M)
+    assert permalink, f'Missing semantic article URL in {file}'
+    url = permalink[1]
+    assert url not in articles, f'Duplicate article URL {url}'
+    articles[url] = root / url.lstrip('/') / 'index.html'
+    legacy = re.search(r'^redirect_from: "?(/blog/[a-z0-9-]+/)"?$', metadata, re.M)
+    term = (legacy[1] if legacy else url).lstrip('/')
+    if legacy:
+        assert legacy[1] == f'/blog/{file.stem}/', file
+        redirects[legacy[1]] = url
+    page = parse(articles[url])
+    assert page.has_indexable_body and page.canonical == url, url
+    assert page.active_tags == [('script', 'https://giscus.app/client.js')], url
+    assert page.giscus['data-mapping'] == 'specific' and page.giscus['data-term'] == term, url
+    for tag, link in page.links:
+        target_url = urlsplit(urljoin(url, link))
+        if target_url.scheme or target_url.netloc or not target_url.path.startswith(('/blog/', '/assets/', '/media/')):
+            continue
+        target = root / unquote(target_url.path).lstrip('/')
+        assert target.is_file() or (target / 'index.html').is_file(), f'Broken link: {url}: {link}'
+
+assert articles
+assert set(articles).isdisjoint(redirects)
+assert {f'/blog/{file.parent.name}/' for file in root.glob('blog/*/index.html')} == set(articles) | set(redirects)
+for old, target in redirects.items():
+    check_redirect(old, target)
+check_redirect('/blog/', '/')
+check_redirect('/tags/', '/')
+
+home = parse(root / 'index.html')
+listed = [url for tag, url in home.links if tag == 'a' and url.startswith('/blog/')]
+assert len(listed) == len(articles) and set(listed) == set(articles), 'Missing or duplicate articles on the homepage'
+assert sum(home.notes.values()) == len(articles) and home.tags
+assert home.directories == {('', '')} | {(topic, '') for topic, _ in home.notes} | set(home.notes)
+assert all(topic and subtopic for topic, subtopic in home.notes)
+assert ('script', '/assets/browse.js') in home.active_tags
+
+for link in feed.findall('.//{http://www.w3.org/2005/Atom}entry/{http://www.w3.org/2005/Atom}link'):
+    assert urlsplit(link.attrib['href']).path in articles
 entry = json.loads((root / 'pagefind/pagefind-entry.json').read_text())
 assert entry['languages']['zh-cn']['page_count'] == len(articles), 'Mismatch between articles and indexed pages'
-for slug, file in articles.items():
-    page = parse(file)
-    assert page.has_indexable_body, file
-    assert all(pair == ('script', 'https://giscus.app/client.js') for pair in page.active_tags), f'Unexpected active content in {file}'
-    for tag, link in page.links:
-        url = urlsplit(urljoin(f'/blog/{slug}/', link))
-        if url.scheme or url.netloc or not url.path.startswith(('/blog/', '/assets/', '/media/')):
-            continue
-        target = root / unquote(url.path).lstrip('/')
-        assert target.is_file() or (target / 'index.html').is_file(), f'Broken link: {file}: {link}'
-print(f'Validated {len(articles)} articles, tag browsing, random reading data, RSS, internal links and Chinese full-text index')
+print(f'Validated {len(articles)} articles, {len(redirects)} redirects, homepage directories and tags, comments mapping, RSS, internal links and full-text index')

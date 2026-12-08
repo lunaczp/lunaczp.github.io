@@ -7,7 +7,11 @@ section: 工程与技术
 tags:
 - AI
 source_url: https://lunaczp.notion.site/2ccadc4a528b80d9b7eed4f557abaf01
-permalink: "/blog/2ccadc4a528b80d9b7eed4f557abaf01/"
+topic: 人工智能
+subtopic: 智能体与工具
+permalink: "/blog/2025-12-17-subagents-skills-and-plugins/"
+redirect_from: "/blog/2ccadc4a528b80d9b7eed4f557abaf01/"
+discussion_term: blog/2ccadc4a528b80d9b7eed4f557abaf01/
 render_with_liquid: false
 ---
 

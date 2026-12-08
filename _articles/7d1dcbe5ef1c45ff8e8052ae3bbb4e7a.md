@@ -8,7 +8,11 @@ tags:
 - AI
 - AI 入门
 source_url: https://lunaczp.notion.site/7d1dcbe5ef1c45ff8e8052ae3bbb4e7a
-permalink: "/blog/7d1dcbe5ef1c45ff8e8052ae3bbb4e7a/"
+topic: 人工智能
+subtopic: 基础与入门
+permalink: "/blog/2023-11-13-approaches-to-agi/"
+redirect_from: "/blog/7d1dcbe5ef1c45ff8e8052ae3bbb4e7a/"
+discussion_term: blog/7d1dcbe5ef1c45ff8e8052ae3bbb4e7a/
 render_with_liquid: false
 ---
 

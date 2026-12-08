@@ -11,7 +11,11 @@ tags:
 - macOS
 - 超时
 - Socket
-permalink: "/blog/wiznote-2018-03-19-28ced9bce9d4/"
+topic: PHP
+subtopic: 运行时与服务
+permalink: "/blog/2018-03-19-php-default-socket-timeout-macos-vs-linux/"
+redirect_from: "/blog/wiznote-2018-03-19-28ced9bce9d4/"
+discussion_term: blog/wiznote-2018-03-19-28ced9bce9d4/
 render_with_liquid: false
 ---
 

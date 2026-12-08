@@ -10,7 +10,11 @@ tags:
 - TCP
 - Socket
 - C
-permalink: "/blog/wiznote-2018-02-24-0fa83eac53ec/"
+topic: 系统与网络
+subtopic: 网络与安全
+permalink: "/blog/2018-02-24-c-socket-listen-and-accept/"
+redirect_from: "/blog/wiznote-2018-02-24-0fa83eac53ec/"
+discussion_term: blog/wiznote-2018-02-24-0fa83eac53ec/
 render_with_liquid: false
 ---
 

@@ -10,7 +10,11 @@ tags:
 - PHP-FPM
 - MySQL
 - 连接管理
-permalink: "/blog/wiznote-2016-12-17-a8ca9bd3e24d/"
+topic: PHP
+subtopic: 运行时与服务
+permalink: "/blog/2016-12-17-php-fpm-database-connection-count/"
+redirect_from: "/blog/wiznote-2016-12-17-a8ca9bd3e24d/"
+discussion_term: blog/wiznote-2016-12-17-a8ca9bd3e24d/
 render_with_liquid: false
 ---
 

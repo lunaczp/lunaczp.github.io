@@ -8,7 +8,11 @@ tags:
 - AI
 - AI 入门
 source_url: https://lunaczp.notion.site/a1d0ac5ecf464cbb9fe2e1a80a44df9f
-permalink: "/blog/a1d0ac5ecf464cbb9fe2e1a80a44df9f/"
+topic: 人工智能
+subtopic: 基础与入门
+permalink: "/blog/2024-06-09-cnn-vs-rnn-vs-transformer/"
+redirect_from: "/blog/a1d0ac5ecf464cbb9fe2e1a80a44df9f/"
+discussion_term: blog/a1d0ac5ecf464cbb9fe2e1a80a44df9f/
 render_with_liquid: false
 ---
 

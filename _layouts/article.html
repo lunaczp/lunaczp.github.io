@@ -4,13 +4,14 @@ layout: default
 <article data-pagefind-body>
   <header class="article-header">
     <p class="metadata">
-      <span data-pagefind-filter="分类">{{ page.section | escape }}</span>{% if page.note_date %} ·
+      <a href="{{ '/' | relative_url }}?topic={{ page.topic | url_encode }}" data-pagefind-filter="分类">{{ page.topic | escape }}</a>
+      <span aria-hidden="true"> / </span><a href="{{ '/' | relative_url }}?topic={{ page.topic | url_encode }}&amp;subtopic={{ page.subtopic | url_encode }}">{{ page.subtopic | escape }}</a>{% if page.note_date %} ·
       {% if page.note_date_source == 'notion_created_at' %}Notion 创建于 {% endif %}<time datetime="{{ page.note_date }}">{{ page.note_date }}</time>
       {% endif %}
     </p>
     <h1>{{ page.title | escape }}</h1>
     <div class="tags" aria-label="文章标签">
-      {% for tag in page.tags %}<a href="{{ '/tags/' | relative_url }}#{{ tag | uri_escape }}" data-pagefind-filter="标签">{{ tag | escape }}</a>{% endfor %}
+      {% for tag in page.tags %}<a href="{{ '/' | relative_url }}#{{ tag | uri_escape }}" data-pagefind-filter="标签">{{ tag | escape }}</a>{% endfor %}
     </div>
   </header>
   <div class="prose">{{ content }}</div>
@@ -22,7 +23,7 @@ layout: default
   <script src="https://giscus.app/client.js"
     data-repo="lunaczp/lunaczp.github.io" data-repo-id="{{ site.giscus.repository_id }}"
     data-category="{{ site.giscus.category | escape }}" data-category-id="{{ site.giscus.category_id }}"
-    data-mapping="pathname" data-strict="1" data-reactions-enabled="1" data-emit-metadata="0"
+    data-mapping="specific" data-term="{{ page.discussion_term | escape }}" data-strict="1" data-reactions-enabled="1" data-emit-metadata="0"
     data-input-position="bottom" data-theme="preferred_color_scheme" data-lang="zh-CN"
     data-loading="lazy" crossorigin="anonymous" async></script>
 </section>

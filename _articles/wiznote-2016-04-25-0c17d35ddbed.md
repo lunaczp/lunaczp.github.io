@@ -9,7 +9,11 @@ tags:
 - 扩展与框架
 - 图像处理
 - GD
-permalink: "/blog/wiznote-2016-04-25-0c17d35ddbed/"
+topic: PHP
+subtopic: 扩展与框架
+permalink: "/blog/2016-04-25-php-image-resampling/"
+redirect_from: "/blog/wiznote-2016-04-25-0c17d35ddbed/"
+discussion_term: blog/wiznote-2016-04-25-0c17d35ddbed/
 render_with_liquid: false
 ---
 

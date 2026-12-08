@@ -9,7 +9,11 @@ tags:
 - C
 - 作用域
 - 文件包含
-permalink: "/blog/wiznote-2016-12-31-eaa8c9a85dc0/"
+topic: 编程语言
+subtopic: C
+permalink: "/blog/2016-12-31-c-variable-scope-and-file-inclusion/"
+redirect_from: "/blog/wiznote-2016-12-31-eaa8c9a85dc0/"
+discussion_term: blog/wiznote-2016-12-31-eaa8c9a85dc0/
 render_with_liquid: false
 ---
 
