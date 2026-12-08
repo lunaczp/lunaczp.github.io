@@ -5,7 +5,7 @@ layout: default
   <header class="article-header">
     <p class="metadata">
       <a href="{{ '/' | relative_url }}?topic={{ page.topic | url_encode }}" data-pagefind-filter="分类">{{ page.topic | escape }}</a>
-      <span aria-hidden="true"> / </span><a href="{{ '/' | relative_url }}?topic={{ page.topic | url_encode }}&amp;subtopic={{ page.subtopic | url_encode }}">{{ page.subtopic | escape }}</a>{% if page.note_date %} ·
+      <span aria-hidden="true"> / </span><a href="{{ '/' | relative_url }}?topic={{ page.topic | url_encode }}&amp;subtopic={{ page.subtopic | url_encode }}" data-pagefind-filter="子目录">{{ page.subtopic | escape }}</a>{% if page.note_date %} ·
       {% if page.note_date_source == 'notion_created_at' %}Notion 创建于 {% endif %}<time datetime="{{ page.note_date }}">{{ page.note_date }}</time>
       {% endif %}
     </p>

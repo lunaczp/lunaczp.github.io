@@ -47,7 +47,8 @@ def parse(file):
 
 
 root = Path('_site')
-for entry in ('index.html', 'search/index.html', 'feed.xml', 'pagefind/pagefind.js', 'pagefind/pagefind-ui.js'):
+for entry in ('index.html', 'feed.xml', 'pagefind/pagefind.js',
+              'pagefind/pagefind-component-ui.js', 'pagefind/pagefind-component-ui.css'):
     assert (root / entry).is_file(), entry
 feed = ElementTree.parse(root / 'feed.xml')
 articles = {}
@@ -61,6 +62,7 @@ for file in Path('_articles').glob('*.md'):
     articles[url] = root / url.lstrip('/') / 'index.html'
     page = parse(articles[url])
     assert page.has_indexable_body and page.canonical == url, url
+    assert ('a', '/#site-search') in page.links, f'Missing homepage search link: {url}'
     assert page.active_tags == [('script', 'https://giscus.app/client.js')], url
     assert page.giscus['data-mapping'] == 'specific' and page.giscus['data-term'] == f'blog/{file.stem}/', url
     for tag, link in page.links:
@@ -68,7 +70,7 @@ for file in Path('_articles').glob('*.md'):
         if target_url.scheme or target_url.netloc:
             continue
         if target_url.path == '/' and target_url.fragment:
-            assert unquote(target_url.fragment) in home.tags, f'Unknown tag: {url}: {link}'
+            assert unquote(target_url.fragment) in home.tags | {'site-search'}, f'Unknown homepage anchor: {url}: {link}'
         assert not target_url.path.startswith('/tags/'), f'Obsolete tag URL: {url}: {link}'
         if not target_url.path.startswith(('/blog/', '/assets/', '/media/')):
             continue
@@ -79,6 +81,7 @@ assert articles
 assert {f'/blog/{file.parent.name}/' for file in root.glob('blog/*/index.html')} == set(articles)
 assert not (root / 'tags/index.html').exists()
 assert not (root / 'blog/index.html').exists()
+assert not (root / 'search/index.html').exists()
 
 listed = [url for tag, url in home.links if tag == 'a' and url.startswith('/blog/')]
 assert len(listed) == len(articles) and set(listed) == set(articles), 'Missing or duplicate articles on the homepage'
@@ -86,6 +89,9 @@ assert sum(home.notes.values()) == len(articles) and home.tags
 assert home.directories == {('', '')} | {(topic, '') for topic, _ in home.notes} | set(home.notes)
 assert all(topic and subtopic for topic, subtopic in home.notes)
 assert ('script', '/assets/browse.js') in home.active_tags
+assert ('script', '/pagefind/pagefind-component-ui.js') in home.active_tags
+assert ('link', '/pagefind/pagefind-component-ui.css') in home.links
+assert ('form', None) in home.active_tags and ('a', '/#site-search') in home.links
 
 for link in feed.findall('.//{http://www.w3.org/2005/Atom}entry/{http://www.w3.org/2005/Atom}link'):
     assert urlsplit(link.attrib['href']).path in articles
