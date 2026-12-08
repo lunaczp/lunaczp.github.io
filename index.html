@@ -14,6 +14,8 @@ browse: true
 
 {% assign articles = site.articles | sort: 'note_date' | reverse %}
 {% assign topics = articles | group_by: 'topic' | sort_natural: 'name' %}
+{% assign essays = topics | where: 'name', '思考与随笔' %}
+{% assign topics = topics | where_exp: 'topic', "topic.name != '思考与随笔'" | concat: essays %}
 {% assign tags = articles | map: 'tags' | join: '||' | split: '||' | uniq | sort_natural %}
 
 <div class="browse" data-browser>
@@ -34,6 +36,7 @@ browse: true
         </details>
       {% endfor %}
     </nav>
+    <div class="sidebar-links">{% include site-links.html %}</div>
   </div>
   <div class="browse-content">
     <div data-catalog>

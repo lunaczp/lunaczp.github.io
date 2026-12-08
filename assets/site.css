@@ -27,7 +27,7 @@ h2 { margin-top: 2rem; }
 .prose th, .prose td { border: 1px solid var(--line); padding: .3rem .6rem; }
 
 [hidden] { display: none !important; }
-.browse-page main, .browse-page .site-footer { width: min(100% - 2.5rem, 72rem); }
+.browse-page main { width: min(100% - 2.5rem, 72rem); }
 .browse-page main { padding-block-start: 2.25rem; }
 .browse { display: grid; grid-template-columns: minmax(12rem, 15rem) minmax(0, 1fr); gap: clamp(1.5rem, 5vw, 4rem); padding-block-start: 1.8rem; }
 .browse-sidebar { position: sticky; top: 1.25rem; align-self: start; max-height: calc(100vh - 2.5rem); overflow: auto; }
@@ -43,6 +43,7 @@ h2 { margin-top: 2rem; }
 .directory small { float: inline-end; padding-inline-start: .4rem; }
 .directory a:hover, .directory summary:hover, .tag-cloud a:hover { background: #e9ede6; }
 .directory a[aria-current], .tag-cloud a[aria-current] { color: #18443c; background: #dce9e0; font-weight: 700; }
+.sidebar-links { display: flex; flex-wrap: wrap; gap: .4rem 1rem; margin-block-start: .75rem; padding: .65rem .4rem 0; border-top: 1px solid var(--line); font-size: .875rem; }
 .section-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .4rem 1rem; }
 .plain-button { padding: 0; border: 0; background: transparent; color: var(--accent); font: inherit; text-decoration: underline; text-underline-offset: .21em; cursor: pointer; }
 .tag-cloud { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .5rem; list-style: none; margin: .9rem 0 1.7rem; padding: 0 0 1.3rem; border-bottom: 1px solid var(--line); }
@@ -57,7 +58,7 @@ h2 { margin-top: 2rem; }
   .directory-toggle::after { content: ' ▾'; }
   .directory-toggle[aria-expanded="false"]:not([hidden]) + .directory { display: none; }
   .directory-toggle:not([hidden]) + .directory h2 { position: absolute; clip-path: inset(50%); }
-  .directory { padding: .5rem 0 1rem; border: 0; border-bottom: 1px solid var(--line); }
+  .directory { padding: .5rem 0 0; border: 0; }
 }
 @media (max-width: 28rem) {
   .article-list li { flex-direction: column; gap: .15rem; }
