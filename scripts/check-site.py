@@ -18,10 +18,12 @@ class SitePage(HTMLParser):
         self.directories = set()
         self.tags = set()
         self.giscus = None
+        self.has_search_input = False
 
     def handle_starttag(self, tag, attributes):
         attributes = dict(attributes)
         self.has_indexable_body |= 'data-pagefind-body' in attributes
+        self.has_search_input |= tag == 'input' and attributes.get('id') == 'site-search'
         if tag in {'script', 'iframe', 'object', 'form'}:
             self.active_tags.append((tag, attributes.get('src')))
         if tag == 'script' and attributes.get('src') == 'https://giscus.app/client.js':
@@ -91,7 +93,7 @@ assert all(topic and subtopic for topic, subtopic in home.notes)
 assert ('script', '/assets/browse.js') in home.active_tags
 assert ('script', '/pagefind/pagefind-component-ui.js') in home.active_tags
 assert ('link', '/pagefind/pagefind-component-ui.css') in home.links
-assert ('form', None) in home.active_tags and ('a', '/#site-search') in home.links
+assert ('form', None) in home.active_tags and home.has_search_input
 
 for link in feed.findall('.//{http://www.w3.org/2005/Atom}entry/{http://www.w3.org/2005/Atom}link'):
     assert urlsplit(link.attrib['href']).path in articles

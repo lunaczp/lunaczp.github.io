@@ -3,11 +3,12 @@ layout: default
 browse: true
 ---
 <header class="intro">
-  <h1>{{ site.title | escape }}</h1>
-  <p>工程实践、技术笔记与随笔。</p>
+  <div>
+    <h1>{{ site.title | escape }}</h1>
+    <p>工程实践、技术笔记与随笔。</p>
+  </div>
   <form class="site-search" action="{{ '/' | relative_url }}" role="search" data-search-form hidden>
-    <input id="site-search" type="search" name="q" aria-label="搜索文章标题和正文" placeholder="搜索文章标题和正文" autocomplete="off" enterkeyhint="search">
-    <button type="button" class="plain-button" data-clear-search hidden>清空</button>
+    <input id="site-search" type="search" name="q" aria-label="搜索文章标题和正文" placeholder="搜索文章" autocomplete="off" enterkeyhint="search">
   </form>
 </header>
 

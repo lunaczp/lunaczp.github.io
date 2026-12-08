@@ -10,11 +10,13 @@
   <link rel="alternate" type="application/atom+xml" href="{{ '/feed.xml' | relative_url }}" title="{{ site.title | escape }}">
 </head>
 <body{% if page.browse %} class="browse-page"{% endif %}>
+  {% unless page.browse %}
   <header class="site-header"><nav aria-label="网站导航">
     <a class="brand" href="{{ '/' | relative_url }}">张鹏</a>
-    <a href="{{ '/' | relative_url }}"{% if page.browse %} aria-current="page"{% endif %}>浏览</a>
-    <a href="{{ '/' | relative_url }}#site-search" data-search-link>搜索</a>
+    <a href="{{ '/' | relative_url }}">浏览</a>
+    <a href="{{ '/' | relative_url }}#site-search">搜索</a>
   </nav></header>
+  {% endunless %}
   <main>{{ content }}</main>
   <footer class="site-footer"><a href="{{ '/feed.xml' | relative_url }}">RSS</a><a href="https://github.com/lunaczp">GitHub</a></footer>
 </body>

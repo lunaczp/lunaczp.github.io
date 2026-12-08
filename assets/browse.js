@@ -13,7 +13,6 @@ const clearTag = browser.querySelector('[data-clear-tag]');
 const results = browser.querySelector('[data-results]');
 const searchForm = document.querySelector('[data-search-form]');
 const searchInput = searchForm.elements.q;
-const clearSearch = searchForm.querySelector('[data-clear-search]');
 const catalog = browser.querySelector('[data-catalog]');
 const searchResults = browser.querySelector('[data-search-results]');
 const searchScope = browser.querySelector('[data-search-scope]');
@@ -58,7 +57,6 @@ function filterUrl({ topic, subtopic, tag }) {
 function renderSearch({ topic, subtopic, tag, query }) {
   catalog.hidden = Boolean(query);
   searchResults.hidden = !query;
-  clearSearch.hidden = !query;
   clearSearchTag.hidden = !tag;
   clearSearchTag.href = filterUrl({ topic, subtopic });
   const scope = [topic, subtopic, tag && `#${tag}`].filter(Boolean);
@@ -184,13 +182,6 @@ searchInput.addEventListener('keydown', (event) => {
 searchForm.addEventListener('submit', (event) => {
   event.preventDefault();
   updateQuery();
-});
-clearSearch.addEventListener('click', resetSearch);
-
-document.querySelector('[data-search-link]').addEventListener('click', (event) => {
-  if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-  event.preventDefault();
-  searchInput.focus();
 });
 if (location.hash === '#site-search') searchInput.focus();
 
