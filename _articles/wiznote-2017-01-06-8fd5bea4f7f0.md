@@ -2,17 +2,13 @@
 title: "$,doller sign 转义 单引号 双引号"
 note_date: '2017-01-06'
 note_date_source: wiznote_created_at
-category: engineering
-section: 工程与技术
 tags:
-- 编程语言
 - Shell
 - 字符转义
 - SSH
 topic: 编程语言
 subtopic: Shell
 permalink: "/blog/2017-01-06-shell-dollar-sign-escaping-and-quoting/"
-redirect_from: "/blog/wiznote-2017-01-06-8fd5bea4f7f0/"
 discussion_term: blog/wiznote-2017-01-06-8fd5bea4f7f0/
 render_with_liquid: false
 ---

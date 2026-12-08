@@ -2,15 +2,12 @@
 title: CORS
 note_date: '2021-10-15'
 note_date_source: notion_created_at
-category: engineering
-section: 工程与技术
 tags:
-- 前端
+- CORS
 source_url: https://lunaczp.notion.site/6a60a8c94fdf46a3be581d6dcf1baaf7
 topic: 系统与网络
 subtopic: 网络与安全
 permalink: "/blog/2021-10-15-cross-origin-resource-sharing/"
-redirect_from: "/blog/6a60a8c94fdf46a3be581d6dcf1baaf7/"
 discussion_term: blog/6a60a8c94fdf46a3be581d6dcf1baaf7/
 render_with_liquid: false
 ---

@@ -2,16 +2,13 @@
 title: array_shift会改变索引
 note_date: '2017-11-25'
 note_date_source: wiznote_created_at
-category: engineering
-section: 工程与技术
 tags:
 - PHP
 - 语言与编码
 - 数组
-topic: PHP
-subtopic: 语言与编码
+topic: 编程语言
+subtopic: PHP
 permalink: "/blog/2017-11-25-php-array-shift-reindexes-keys/"
-redirect_from: "/blog/wiznote-2017-11-25-e2d1ab79e9ae/"
 discussion_term: blog/wiznote-2017-11-25-e2d1ab79e9ae/
 render_with_liquid: false
 ---

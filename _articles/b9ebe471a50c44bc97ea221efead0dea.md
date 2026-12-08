@@ -1,17 +1,14 @@
 ---
 title: 2017-12-19 从库延时
 note_date: '2017-12-19'
-category: engineering
-section: 工程与技术
 tags:
-- 存储
-- 数据库
 - MySQL
+- 主从复制
+- 复制延迟
 source_url: https://lunaczp.notion.site/b9ebe471a50c44bc97ea221efead0dea
-topic: 数据库
+topic: 数据与存储
 subtopic: MySQL
 permalink: "/blog/2017-12-19-mysql-replica-delay-investigation/"
-redirect_from: "/blog/b9ebe471a50c44bc97ea221efead0dea/"
 discussion_term: blog/b9ebe471a50c44bc97ea221efead0dea/
 render_with_liquid: false
 ---

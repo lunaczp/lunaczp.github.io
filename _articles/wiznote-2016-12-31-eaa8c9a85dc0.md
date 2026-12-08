@@ -2,17 +2,13 @@
 title: 变量作用域与文件包含
 note_date: '2016-12-31'
 note_date_source: wiznote_created_at
-category: engineering
-section: 工程与技术
 tags:
-- 编程语言
 - C
 - 作用域
 - 文件包含
 topic: 编程语言
 subtopic: C
 permalink: "/blog/2016-12-31-c-variable-scope-and-file-inclusion/"
-redirect_from: "/blog/wiznote-2016-12-31-eaa8c9a85dc0/"
 discussion_term: blog/wiznote-2016-12-31-eaa8c9a85dc0/
 render_with_liquid: false
 ---

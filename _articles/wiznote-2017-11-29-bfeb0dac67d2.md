@@ -2,17 +2,13 @@
 title: binlog读取，偏移的记录问题
 note_date: '2017-11-29'
 note_date_source: wiznote_created_at
-category: engineering
-section: 工程与技术
 tags:
-- 数据库
 - MySQL
 - Binlog
 - 偏移量
-topic: 数据库
+topic: 数据与存储
 subtopic: MySQL
 permalink: "/blog/2017-11-29-mysql-binlog-reader-offsets/"
-redirect_from: "/blog/wiznote-2017-11-29-bfeb0dac67d2/"
 discussion_term: blog/wiznote-2017-11-29-bfeb0dac67d2/
 render_with_liquid: false
 ---

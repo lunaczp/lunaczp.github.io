@@ -2,16 +2,13 @@
 title: AGI 实现方案
 note_date: '2023-11-13'
 note_date_source: notion_created_at
-category: engineering
-section: 工程与技术
 tags:
 - AI
-- AI 入门
+- AGI
 source_url: https://lunaczp.notion.site/7d1dcbe5ef1c45ff8e8052ae3bbb4e7a
 topic: 人工智能
-subtopic: 基础与入门
+subtopic: 基础与应用
 permalink: "/blog/2023-11-13-approaches-to-agi/"
-redirect_from: "/blog/7d1dcbe5ef1c45ff8e8052ae3bbb4e7a/"
 discussion_term: blog/7d1dcbe5ef1c45ff8e8052ae3bbb4e7a/
 render_with_liquid: false
 ---

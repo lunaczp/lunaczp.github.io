@@ -2,16 +2,15 @@
 title: CNN vs RNN vs Transformer（by GPT）
 note_date: '2024-06-09'
 note_date_source: notion_created_at
-category: engineering
-section: 工程与技术
 tags:
 - AI
-- AI 入门
+- 深度学习
+- 神经网络
+- Transformer
 source_url: https://lunaczp.notion.site/a1d0ac5ecf464cbb9fe2e1a80a44df9f
 topic: 人工智能
-subtopic: 基础与入门
+subtopic: 基础与应用
 permalink: "/blog/2024-06-09-cnn-vs-rnn-vs-transformer/"
-redirect_from: "/blog/a1d0ac5ecf464cbb9fe2e1a80a44df9f/"
 discussion_term: blog/a1d0ac5ecf464cbb9fe2e1a80a44df9f/
 render_with_liquid: false
 ---

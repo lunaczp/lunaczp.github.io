@@ -2,16 +2,13 @@
 title: CA
 note_date: '2024-05-24'
 note_date_source: notion_created_at
-category: engineering
-section: 工程与技术
 tags:
 - 区块链
-- Fabric
+- Hyperledger Fabric
 source_url: https://lunaczp.notion.site/4cf1e4ddeab84fa79aab38473e75fe0f
 topic: 区块链
-subtopic: Fabric
+subtopic: 联盟链
 permalink: "/blog/2024-05-24-hyperledger-fabric-certificate-authority/"
-redirect_from: "/blog/4cf1e4ddeab84fa79aab38473e75fe0f/"
 discussion_term: blog/4cf1e4ddeab84fa79aab38473e75fe0f/
 render_with_liquid: false
 ---

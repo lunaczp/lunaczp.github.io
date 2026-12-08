@@ -2,15 +2,13 @@
 title: 特殊的key命名：iId无法被绑定，Jackson和lombok的命名差异
 note_date: '2024-09-27'
 note_date_source: notion_created_at
-category: engineering
-section: 工程与技术
 tags:
 - Java
+- JSON
 source_url: https://lunaczp.notion.site/10eadc4a528b80bb837cebcdd2f1abc6
 topic: 编程语言
 subtopic: Java
 permalink: "/blog/2024-09-27-jackson-and-lombok-property-naming/"
-redirect_from: "/blog/10eadc4a528b80bb837cebcdd2f1abc6/"
 discussion_term: blog/10eadc4a528b80bb837cebcdd2f1abc6/
 render_with_liquid: false
 ---

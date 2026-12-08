@@ -2,8 +2,6 @@
 title: default_socket_timeout在OSX和linux的差异
 note_date: '2018-03-19'
 note_date_source: wiznote_created_at
-category: engineering
-section: 工程与技术
 tags:
 - PHP
 - 运行时与服务
@@ -11,10 +9,9 @@ tags:
 - macOS
 - 超时
 - Socket
-topic: PHP
-subtopic: 运行时与服务
+topic: 编程语言
+subtopic: PHP
 permalink: "/blog/2018-03-19-php-default-socket-timeout-macos-vs-linux/"
-redirect_from: "/blog/wiznote-2018-03-19-28ced9bce9d4/"
 discussion_term: blog/wiznote-2018-03-19-28ced9bce9d4/
 render_with_liquid: false
 ---

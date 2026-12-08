@@ -14,7 +14,6 @@ class SitePage(HTMLParser):
         self.has_indexable_body = False
         self.active_tags = []
         self.canonical = None
-        self.refresh = None
         self.notes = Counter()
         self.directories = set()
         self.tags = set()
@@ -29,8 +28,6 @@ class SitePage(HTMLParser):
             self.giscus = attributes
         if tag == 'link' and attributes.get('rel') == 'canonical':
             self.canonical = urlsplit(attributes['href']).path
-        if tag == 'meta' and attributes.get('http-equiv') == 'refresh':
-            self.refresh = attributes.get('content')
         if 'data-note' in attributes:
             self.notes[attributes['data-topic'], attributes['data-subtopic']] += 1
             assert json.loads(attributes['data-tags'])
@@ -49,19 +46,12 @@ def parse(file):
     return page
 
 
-def check_redirect(old, target):
-    page = parse(root / old.lstrip('/') / 'index.html')
-    assert page.canonical == target and page.refresh == f'0; url={target}', old
-    assert ('script', '/assets/redirect.js') in page.active_tags, old
-    assert not page.has_indexable_body, old
-
-
 root = Path('_site')
 for entry in ('index.html', 'search/index.html', 'feed.xml', 'pagefind/pagefind.js', 'pagefind/pagefind-ui.js'):
     assert (root / entry).is_file(), entry
 feed = ElementTree.parse(root / 'feed.xml')
 articles = {}
-redirects = {}
+home = parse(root / 'index.html')
 for file in Path('_articles').glob('*.md'):
     metadata = file.read_text(encoding='utf-8').split('---\n', 2)[1]
     permalink = re.search(r'^permalink: "?(/blog/\d{4}-\d{2}-\d{2}-[a-z0-9-]+/)"?$', metadata, re.M)
@@ -69,31 +59,27 @@ for file in Path('_articles').glob('*.md'):
     url = permalink[1]
     assert url not in articles, f'Duplicate article URL {url}'
     articles[url] = root / url.lstrip('/') / 'index.html'
-    legacy = re.search(r'^redirect_from: "?(/blog/[a-z0-9-]+/)"?$', metadata, re.M)
-    term = (legacy[1] if legacy else url).lstrip('/')
-    if legacy:
-        assert legacy[1] == f'/blog/{file.stem}/', file
-        redirects[legacy[1]] = url
     page = parse(articles[url])
     assert page.has_indexable_body and page.canonical == url, url
     assert page.active_tags == [('script', 'https://giscus.app/client.js')], url
-    assert page.giscus['data-mapping'] == 'specific' and page.giscus['data-term'] == term, url
+    assert page.giscus['data-mapping'] == 'specific' and page.giscus['data-term'] == f'blog/{file.stem}/', url
     for tag, link in page.links:
         target_url = urlsplit(urljoin(url, link))
-        if target_url.scheme or target_url.netloc or not target_url.path.startswith(('/blog/', '/assets/', '/media/')):
+        if target_url.scheme or target_url.netloc:
+            continue
+        if target_url.path == '/' and target_url.fragment:
+            assert unquote(target_url.fragment) in home.tags, f'Unknown tag: {url}: {link}'
+        assert not target_url.path.startswith('/tags/'), f'Obsolete tag URL: {url}: {link}'
+        if not target_url.path.startswith(('/blog/', '/assets/', '/media/')):
             continue
         target = root / unquote(target_url.path).lstrip('/')
         assert target.is_file() or (target / 'index.html').is_file(), f'Broken link: {url}: {link}'
 
 assert articles
-assert set(articles).isdisjoint(redirects)
-assert {f'/blog/{file.parent.name}/' for file in root.glob('blog/*/index.html')} == set(articles) | set(redirects)
-for old, target in redirects.items():
-    check_redirect(old, target)
-check_redirect('/blog/', '/')
-check_redirect('/tags/', '/')
+assert {f'/blog/{file.parent.name}/' for file in root.glob('blog/*/index.html')} == set(articles)
+assert not (root / 'tags/index.html').exists()
+assert not (root / 'blog/index.html').exists()
 
-home = parse(root / 'index.html')
 listed = [url for tag, url in home.links if tag == 'a' and url.startswith('/blog/')]
 assert len(listed) == len(articles) and set(listed) == set(articles), 'Missing or duplicate articles on the homepage'
 assert sum(home.notes.values()) == len(articles) and home.tags
@@ -105,4 +91,4 @@ for link in feed.findall('.//{http://www.w3.org/2005/Atom}entry/{http://www.w3.o
     assert urlsplit(link.attrib['href']).path in articles
 entry = json.loads((root / 'pagefind/pagefind-entry.json').read_text())
 assert entry['languages']['zh-cn']['page_count'] == len(articles), 'Mismatch between articles and indexed pages'
-print(f'Validated {len(articles)} articles, {len(redirects)} redirects, homepage directories and tags, comments mapping, RSS, internal links and full-text index')
+print(f'Validated {len(articles)} articles, homepage directories and tags, comments mapping, RSS, internal links and full-text index')

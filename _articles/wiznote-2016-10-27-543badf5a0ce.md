@@ -2,17 +2,14 @@
 title: 如何在cli模式填充$_SERVER
 note_date: '2016-10-27'
 note_date_source: wiznote_created_at
-category: engineering
-section: 工程与技术
 tags:
 - PHP
 - 运行时与服务
 - CLI
 - HTTP
-topic: PHP
-subtopic: 运行时与服务
+topic: 编程语言
+subtopic: PHP
 permalink: "/blog/2016-10-27-populate-php-server-in-cli/"
-redirect_from: "/blog/wiznote-2016-10-27-543badf5a0ce/"
 discussion_term: blog/wiznote-2016-10-27-543badf5a0ce/
 render_with_liquid: false
 ---

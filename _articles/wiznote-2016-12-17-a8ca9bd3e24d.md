@@ -2,18 +2,15 @@
 title: fpm与db连接 连接数
 note_date: '2016-12-17'
 note_date_source: wiznote_created_at
-category: engineering
-section: 工程与技术
 tags:
 - PHP
 - 运行时与服务
 - PHP-FPM
 - MySQL
 - 连接管理
-topic: PHP
-subtopic: 运行时与服务
+topic: 编程语言
+subtopic: PHP
 permalink: "/blog/2016-12-17-php-fpm-database-connection-count/"
-redirect_from: "/blog/wiznote-2016-12-17-a8ca9bd3e24d/"
 discussion_term: blog/wiznote-2016-12-17-a8ca9bd3e24d/
 render_with_liquid: false
 ---

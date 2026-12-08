@@ -2,18 +2,13 @@
 title: c listen accept
 note_date: '2018-02-24'
 note_date_source: wiznote_created_at
-category: engineering
-section: 工程与技术
 tags:
-- 系统与网络
-- 网络与安全
 - TCP
 - Socket
 - C
 topic: 系统与网络
 subtopic: 网络与安全
 permalink: "/blog/2018-02-24-c-socket-listen-and-accept/"
-redirect_from: "/blog/wiznote-2018-02-24-0fa83eac53ec/"
 discussion_term: blog/wiznote-2018-02-24-0fa83eac53ec/
 render_with_liquid: false
 ---

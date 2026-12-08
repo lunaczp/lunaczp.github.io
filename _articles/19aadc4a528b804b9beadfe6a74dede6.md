@@ -1,16 +1,14 @@
 ---
 title: 重读GPT2论文，关于无监督学习 2025.02.14
 note_date: '2025-02-14'
-category: engineering
-section: 工程与技术
 tags:
 - AI
 - GPT
+- 大语言模型
 source_url: https://lunaczp.notion.site/19aadc4a528b804b9beadfe6a74dede6
 topic: 人工智能
 subtopic: 大语言模型
 permalink: "/blog/2025-02-14-gpt-2-unsupervised-learning/"
-redirect_from: "/blog/19aadc4a528b804b9beadfe6a74dede6/"
 discussion_term: blog/19aadc4a528b804b9beadfe6a74dede6/
 render_with_liquid: false
 ---

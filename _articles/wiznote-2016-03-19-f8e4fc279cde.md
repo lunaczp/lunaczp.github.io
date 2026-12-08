@@ -2,17 +2,13 @@
 title: 科学的态度
 note_date: '2016-03-19'
 note_date_source: wiznote_created_at
-category: engineering
-section: 工程与技术
 tags:
-- 工程方法
 - 技术思考
 - 故障排查
 - 科学方法
-topic: 工程方法
+topic: 工程实践
 subtopic: 技术思考
 permalink: "/blog/2016-03-19-scientific-attitude-in-engineering/"
-redirect_from: "/blog/wiznote-2016-03-19-f8e4fc279cde/"
 discussion_term: blog/wiznote-2016-03-19-f8e4fc279cde/
 render_with_liquid: false
 ---
