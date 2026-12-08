@@ -43,7 +43,7 @@ h2 { margin-top: 2rem; }
 .directory small { float: inline-end; padding-inline-start: .4rem; }
 .directory a:hover, .directory summary:hover, .tag-cloud a:hover { background: #e9ede6; }
 .directory a[aria-current], .tag-cloud a[aria-current] { color: #18443c; background: #dce9e0; font-weight: 700; }
-.sidebar-links { display: flex; flex-wrap: wrap; gap: .4rem 1rem; margin-block-start: .75rem; padding: .65rem .4rem 0; border-top: 1px solid var(--line); font-size: .875rem; }
+.sidebar-links { display: flex; flex-wrap: wrap; gap: .4rem 1rem; margin-block-start: 2.25rem; padding-inline: .4rem; font-size: .875rem; }
 .section-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .4rem 1rem; }
 .plain-button { padding: 0; border: 0; background: transparent; color: var(--accent); font: inherit; text-decoration: underline; text-underline-offset: .21em; cursor: pointer; }
 .tag-cloud { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .5rem; list-style: none; margin: .9rem 0 1.7rem; padding: 0 0 1.3rem; border-bottom: 1px solid var(--line); }
