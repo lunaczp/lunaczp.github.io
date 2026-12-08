@@ -16,7 +16,6 @@ layout: default
   </header>
   <div class="prose">{{ content }}</div>
 </article>
-{% if page.source_url %}<p class="metadata"><a href="{{ page.source_url | escape }}">Notion 原文</a></p>{% endif %}
 {% if site.giscus.repository_id and site.giscus.category_id %}
 <section id="comments" aria-labelledby="comments-title">
   <h2 id="comments-title">点赞与评论</h2>
