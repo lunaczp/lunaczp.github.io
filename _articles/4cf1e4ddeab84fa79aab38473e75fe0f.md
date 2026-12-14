@@ -5,7 +5,6 @@ note_date_source: notion_created_at
 tags:
 - 区块链
 - Hyperledger Fabric
-source_url: https://lunaczp.notion.site/4cf1e4ddeab84fa79aab38473e75fe0f
 topic: 区块链
 subtopic: 联盟链
 permalink: "/blog/2024-05-24-hyperledger-fabric-certificate-authority/"

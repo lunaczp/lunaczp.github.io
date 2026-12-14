@@ -3,7 +3,6 @@ title: 人脑开关 2025.11.20
 note_date: '2025-11-20'
 tags:
 - 随笔
-source_url: https://lunaczp.notion.site/2efadc4a528b80599cfcf3b45ac62fed
 topic: 思考与随笔
 subtopic: 个人随笔
 permalink: "/blog/2025-11-20-brain-switches-and-prompts/"

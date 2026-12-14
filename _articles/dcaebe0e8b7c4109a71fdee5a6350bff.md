@@ -4,7 +4,6 @@ note_date: '2024-05-24'
 note_date_source: notion_created_at
 tags:
 - 认证与授权
-source_url: https://lunaczp.notion.site/dcaebe0e8b7c4109a71fdee5a6350bff
 topic: 系统与网络
 subtopic: 网络与安全
 permalink: "/blog/2024-05-24-oauth-2/"

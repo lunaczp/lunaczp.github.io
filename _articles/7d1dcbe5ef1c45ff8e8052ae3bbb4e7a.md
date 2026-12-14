@@ -5,7 +5,6 @@ note_date_source: notion_created_at
 tags:
 - AI
 - AGI
-source_url: https://lunaczp.notion.site/7d1dcbe5ef1c45ff8e8052ae3bbb4e7a
 topic: 人工智能
 subtopic: 基础与应用
 permalink: "/blog/2023-11-13-approaches-to-agi/"

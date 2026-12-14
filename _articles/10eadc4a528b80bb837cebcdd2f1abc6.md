@@ -5,7 +5,6 @@ note_date_source: notion_created_at
 tags:
 - Java
 - JSON
-source_url: https://lunaczp.notion.site/10eadc4a528b80bb837cebcdd2f1abc6
 topic: 编程语言
 subtopic: Java
 permalink: "/blog/2024-09-27-jackson-and-lombok-property-naming/"

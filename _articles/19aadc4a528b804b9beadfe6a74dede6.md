@@ -5,7 +5,6 @@ tags:
 - AI
 - GPT
 - 大语言模型
-source_url: https://lunaczp.notion.site/19aadc4a528b804b9beadfe6a74dede6
 topic: 人工智能
 subtopic: 大语言模型
 permalink: "/blog/2025-02-14-gpt-2-unsupervised-learning/"

@@ -5,7 +5,6 @@ note_date_source: notion_created_at
 tags:
 - Java
 - MyBatis
-source_url: https://lunaczp.notion.site/64cfc9ef2ad94bb6b6a79bdfd76ff6e7
 topic: 编程语言
 subtopic: Java
 permalink: "/blog/2023-06-01-mybatis-virtual-file-system/"

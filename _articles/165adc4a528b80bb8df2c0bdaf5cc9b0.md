@@ -4,7 +4,6 @@ note_date: '2024-12-23'
 tags:
 - 随笔
 - AI
-source_url: https://lunaczp.notion.site/165adc4a528b80bb8df2c0bdaf5cc9b0
 topic: 思考与随笔
 subtopic: 个人随笔
 permalink: "/blog/2024-12-23-biomimicry-and-ai/"

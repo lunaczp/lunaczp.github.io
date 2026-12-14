@@ -5,7 +5,6 @@ tags:
 - MySQL
 - 主从复制
 - 复制延迟
-source_url: https://lunaczp.notion.site/b9ebe471a50c44bc97ea221efead0dea
 topic: 数据与存储
 subtopic: MySQL
 permalink: "/blog/2017-12-19-mysql-replica-delay-investigation/"

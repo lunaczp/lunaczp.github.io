@@ -4,7 +4,6 @@ note_date: '2021-10-15'
 note_date_source: notion_created_at
 tags:
 - CORS
-source_url: https://lunaczp.notion.site/6a60a8c94fdf46a3be581d6dcf1baaf7
 topic: 系统与网络
 subtopic: 网络与安全
 permalink: "/blog/2021-10-15-cross-origin-resource-sharing/"
