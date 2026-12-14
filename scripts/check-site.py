@@ -57,6 +57,7 @@ articles = {}
 home = parse(root / 'index.html')
 for file in Path('_articles').glob('*.md'):
     metadata = file.read_text(encoding='utf-8').split('---\n', 2)[1]
+    assert not re.search(r'^(source_url|source_path):', metadata, re.M), f'Private source metadata in {file}'
     permalink = re.search(r'^permalink: "?(/blog/\d{4}-\d{2}-\d{2}-[a-z0-9-]+/)"?$', metadata, re.M)
     assert permalink, f'Missing semantic article URL in {file}'
     url = permalink[1]
